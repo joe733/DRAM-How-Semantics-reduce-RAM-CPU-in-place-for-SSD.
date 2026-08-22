@@ -3,24 +3,135 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>SPOLFO + DRM — Public Concept</title>
-<meta name="description" content="SPOLFO public architecture: reduced semantic state and Dynamic Runtime Materialisation (DRM).">
+<title>SPOLFO / DRM</title>
+<meta name="description" content="SPOLFO public architecture: reduced semantic state and Dynamic Runtime Materialisation.">
 <style>
-:root{color-scheme:light dark;--bg:#0d0f0e;--fg:#f1f3ef;--muted:#aeb5ae;--panel:#161a17;--line:#3d443e;--accent:#dce8d8;--good:#bfe4c2;--maybe:#d8cfaa;--no:#d8b5b5}*{box-sizing:border-box}html{background:var(--bg)}body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.65 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}main{max-width:1080px;margin:auto;padding:54px 22px 88px}header{padding-bottom:14px}section{margin-top:54px}h1,h2,h3{font-family:system-ui,sans-serif;letter-spacing:-.03em}h1{font-size:clamp(44px,8vw,82px);line-height:.96;margin:.2em 0}h2{font-size:30px;margin:0 0 18px}h3{font-size:19px;margin:8px 0}.eyebrow,.small,.tag{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}.lede{font:500 clamp(20px,3vw,30px)/1.35 system-ui,sans-serif;color:var(--accent);max-width:900px}.small{line-height:1.5}.formula,.quote,.card,.metric{border:1px solid var(--line);background:var(--panel);border-radius:12px}.formula,.quote{padding:20px;font-size:clamp(18px,2.5vw,27px);overflow:auto}.quote{font-family:system-ui,sans-serif;font-weight:750;letter-spacing:-.02em}.grid,.metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}.card,.metric{padding:18px}.metric strong{display:block;font:800 clamp(28px,4vw,42px)/1 system-ui,sans-serif;color:var(--accent);margin-bottom:9px}.metric span{display:block;font-weight:700}.metric small{display:block;margin-top:8px;color:var(--muted)}table{width:100%;border-collapse:collapse;margin-top:18px}th,td{padding:11px 8px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}.diagram{display:block;width:100%;margin:24px 0;border:1px solid var(--line);border-radius:14px;background:#0d0f0e}.tag{display:inline-block;border:1px solid var(--line);padding:2px 7px}.tag.good{color:var(--good)}.tag.maybe{color:var(--maybe)}.tag.no{color:var(--no)}footer{margin-top:64px;border-top:1px solid var(--line);padding-top:20px;color:var(--muted);font-size:13px}code{color:var(--accent)}@media(max-width:600px){main{padding:34px 16px 64px}table{font-size:13px}.diagram{border-radius:8px}}
+:root{color-scheme:light dark;--bg:light-dark(#f7f7f3,#0b0c0b);--fg:light-dark(#111311,#f2f2ed);--muted:light-dark(#666a65,#9da29b);--line:light-dark(#d9dbd5,#2b2e2b);--soft:light-dark(#eceee8,#141614);--accent:light-dark(#243b2b,#c6d8c8)}*{box-sizing:border-box}html{background:var(--bg)}body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased}main{width:min(920px,calc(100% - 40px));margin:0 auto;padding:72px 0 96px}header{padding:0 0 72px;border-bottom:1px solid var(--line)}section{padding:64px 0;border-bottom:1px solid var(--line)}h1,h2,h3,p{margin-top:0}h1{font-size:clamp(54px,10vw,108px);font-weight:600;letter-spacing:-.065em;line-height:.84;margin:20px 0 34px}h2{font-size:clamp(25px,4vw,38px);font-weight:560;letter-spacing:-.035em;line-height:1.08;margin-bottom:24px}h3{font-size:17px;font-weight:600;letter-spacing:-.015em;margin-bottom:8px}.eyebrow,.caption,.meta{font-size:12px;line-height:1.5;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}.lede{max-width:780px;font-size:clamp(20px,3vw,29px);line-height:1.38;letter-spacing:-.025em;color:var(--fg);margin-bottom:28px}.meta{max-width:720px;text-transform:none;letter-spacing:.02em}.statement{font-size:clamp(25px,4vw,42px);line-height:1.22;letter-spacing:-.04em;font-weight:550;max-width:820px;margin:0}.formula{font:500 clamp(18px,2.6vw,27px)/1.55 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;padding:24px 0;white-space:pre-wrap;overflow-wrap:anywhere}.formula strong{color:var(--accent)}.figure{margin:36px 0 0}.figure img{display:block;width:100%;height:auto;border:0;background:transparent}.caption{margin-top:10px}.metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin:32px 0}.metric{padding:22px 20px 22px 0}.metric+.metric{padding-left:20px;border-left:1px solid var(--line)}.metric strong{display:block;font-size:clamp(28px,4.2vw,42px);font-weight:580;line-height:1;letter-spacing:-.05em;margin-bottom:10px}.metric span{display:block;font-size:14px;line-height:1.35}.metric small{display:block;color:var(--muted);font-size:12px;line-height:1.45;margin-top:8px}.facts{display:grid;grid-template-columns:1fr 1fr;column-gap:48px;row-gap:28px;margin-top:28px}.fact{padding-top:16px;border-top:1px solid var(--line)}.fact p{margin:0;color:var(--muted)}table{width:100%;border-collapse:collapse;margin-top:24px;font-size:14px}th,td{padding:12px 0;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}th{font-weight:500;color:var(--muted)}td:last-child,th:last-child{text-align:right}.boundary{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin-top:30px}.boundary article{padding-top:16px;border-top:1px solid var(--line)}.boundary p{color:var(--muted);margin:0}.tag{display:block;margin-bottom:18px;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.92em}footer{padding-top:36px;color:var(--muted);font-size:12px;line-height:1.65}.quiet{color:var(--muted);max-width:760px}.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}@media(max-width:760px){main{width:min(100% - 28px,920px);padding-top:42px}header{padding-bottom:48px}section{padding:48px 0}.metrics{grid-template-columns:1fr 1fr}.metric:nth-child(3){border-left:0;border-top:1px solid var(--line);padding-left:0}.metric:nth-child(4){border-top:1px solid var(--line)}.facts,.boundary{grid-template-columns:1fr}.boundary{gap:18px}table{font-size:12px}.formula{font-size:16px}}@media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
 </style>
 </head>
 <body><main>
-<header><div class="eyebrow">PUBLIC REFERENCE · SPOLFO + DRM</div><h1>Reduced state.<br>Materialise only now.</h1><p class="lede">SPOLFO treats memory pressure as a state-existence problem. The CPU hedges a tiny PF choice, RAM serves the immediate hot response, DRM materialises only the selected state, and SSD preserves a much larger reduced semantic possibility space.</p><p class="small">Conceptual design: February 2026 · Initial invention / patent milestone recorded by the project: 7 March 2026. This statement does not independently establish filing or grant status.</p></header>
-<section><h2>The public architecture</h2><div class="formula">CPU → hedges PF<br>RAM → immediate / hot response<br>DRM → Dynamic Runtime Materialisation<br>SSD → reduced semantic possibility space</div><p><strong>DRM is not DRAM.</strong> DRAM is a physical volatile-memory technology. DRM is the SPOLFO runtime layer that turns one selected reduced identity into the transient material state required by the current execution path.</p><img class="diagram" src="diagrams/drm-stack.svg" alt="CPU hedges PF, RAM serves hot state, DRM materialises selected state, and SSD preserves reduced possibility space."></section>
-<section><h2>Neutral public surface</h2><div class="formula">STATE A = 1 : 1 : 1<br>STATE B = 0 : 0 : 0<br><br>A ↔ B<br>PF = bounded hedge label</div><p>The hidden expansion behind SPOLFO, the expansion of PF, private transition semantics, storage representation, and enabling compiler mapping are intentionally withheld.</p></section>
-<section><h2>What DRM does</h2><p>A conventional hierarchy often assumes that useful state should already exist in expanded form. DRM tests a different boundary: preserve a reduced identity until present execution actually requires its material form.</p><div class="formula">possible state ≠ continuously material state<br><br>selected reduced identity → PF hedge → DRM → hot RAM state</div><img class="diagram" src="diagrams/compiler-path.svg" alt="A reduced identity reaches a bounded PF hedge, then either remains reduced or crosses DRM into hot state."></section>
-<section><h2>PF domino propagation</h2><p>SPOLFO also models chained known relations. Once one relation resolves, it can establish a downstream relation, then another, until DRM reaches the material state required now. The runtime does not need to rediscover the entire chain from scratch each time.</p><div class="formula">PF-1 → PF-2 → PF-3 → … → DRM → required state</div><img class="diagram" src="diagrams/pf-domino.svg" alt="A chain of PF relations propagates until the required state crosses the DRM boundary."></section>
-<section><h2>The proposition</h2><div class="quote">Do not make storage imitate RAM.<br>Make less state need RAM in the first place.</div><p>The architectural opportunity exists when the active material working set is much smaller than the possible state space. SSD capacity can then represent a larger logical possibility field while RAM holds only the small portion that must be immediately available.</p><img class="diagram" src="diagrams/state-reduction.svg" alt="Many possible states are represented compactly while only the state needed now is materialised."></section>
-<section><h2>Reproducibility run · 22 August 2026</h2><p>Fresh public measurements from the packaged Python harness. These are environment-dependent software timings, not raw NAND-versus-DRAM measurements.</p><div class="metrics"><div class="metric"><strong>1,023.5×</strong><span>representation reduction</span><small>16 MiB expanded → 16,392 B reduced</small></div><div class="metric"><strong>15.75×</strong><span>lower persistent + hot footprint</span><small>with a 1 MiB transient working set</small></div><div class="metric"><strong>92.17%</strong><span>state-specific learned accuracy</span><small>vs 85.62% global baseline</small></div><div class="metric"><strong>82.97%</strong><span>1,024-state cache hit rate</span><small>211 ns median request</small></div></div><table><thead><tr><th>Test</th><th>Result</th></tr></thead><tbody><tr><td>Learned advantage</td><td><strong>+6.55 percentage points</strong></td></tr><tr><td>Median public decision step</td><td>59 ns</td></tr><tr><td>Lookup median · 1,024 states</td><td>51 ns</td></tr><tr><td>Lookup median · 4,096 states</td><td>52 ns</td></tr><tr><td>Lookup median · 16,384 states</td><td>53 ns</td></tr><tr><td>4 KiB public stand-in materialisation</td><td>679–691 ns median</td></tr><tr><td>Fully resident touch</td><td>59 ns median</td></tr><tr><td>256-state hot cache</td><td>67.06% hits · 220 ns median request</td></tr><tr><td>1,024-state hot cache</td><td>82.97% hits · 211 ns median request</td></tr></tbody></table><img class="diagram" src="diagrams/benchmark-summary.svg" alt="Benchmark summary showing state reduction, resident reduction, learned advantage, and locality."></section>
-<section><h2>What the measurements mean</h2><div class="grid"><article class="card"><span class="tag">MEASURED</span><h3>Reduced representation</h3><p>The synthetic possibility space occupied roughly one-thousandth of its fully expanded baseline.</p></article><article class="card"><span class="tag">MEASURED</span><h3>State-local lookup</h3><p>Median lookup remained approximately flat as the possible-state corpus grew from 1,024 to 16,384 states.</p></article><article class="card"><span class="tag">MEASURED</span><h3>Learned hedge advantage</h3><p>The state-specific hedge beat an already-strong global binary guess by 6.55 percentage points.</p></article><article class="card"><span class="tag">MEASURED</span><h3>Hot-path locality</h3><p>A 1,024-state hot set served 82.97% of requests in the packaged locality workload.</p></article></div></section>
-<section><h2>Capability boundary</h2><div class="grid"><article class="card"><span class="tag good">DEMONSTRATED</span><h3>Software shape</h3><p>Compact state, approximately flat lookup scaling, learned hedge advantage, bounded hot-state locality, and on-demand stand-in materialisation.</p></article><article class="card"><span class="tag maybe">SUGGESTED</span><h3>Systems potential</h3><p>Lower resident-memory pressure, selective state movement, larger logical possibility spaces, and PF domino propagation that reduces repeated discovery work.</p></article><article class="card"><span class="tag no">NOT ESTABLISHED</span><h3>Hardware claims</h3><p>Raw flash equal to physical DRAM, universal workload benefit, energy advantage, controller-level behavior, or complete removal of DRAM.</p></article></div><img class="diagram" src="diagrams/evidence-boundary.svg" alt="Evidence boundary separating demonstrated software behavior, suggested systems potential, and hardware claims not established."></section>
-<section><h2>Formal DRM invariant</h2><div class="formula">full residency: material(X)<br><br>DRM target: material(active(t))<br><br>opportunity when: |active(t)| ≪ |X|</div><p>DRM becomes useful only when the active set remains substantially smaller than the full possible-state set and the combined cost of selection, cold materialisation, storage traffic, and correctness does not erase the residency gain.</p><p>See <code>DRM.md</code> in the repository for the public formalisation and falsifiable systems hypotheses.</p></section>
-<section><h2>Next proof layer</h2><p>A native implementation should measure actual page faults, NVMe/NAND I/O, CPU cycles, energy per useful operation, write amplification, concurrency, recovery behavior, and complete-program performance against conventional virtual memory. Those experiments determine whether the public software shape survives contact with hardware.</p></section>
-<section><h2>Disclosure boundary</h2><p>This page is deliberately non-enabling. It publishes the architecture, DRM terminology, PF hedge label, neutral binary surface, measurements, diagrams, and public benchmark methodology while withholding the private ontology and enabling implementation.</p></section>
-<footer><div>SPOLFO + DRM · Public Concept Edition · 22 August 2026</div><div>Design origin: February 2026 · Initial invention / patent milestone: 7 March 2026</div></footer>
+<header>
+<div class="eyebrow">SPOLFO / PUBLIC REFERENCE</div>
+<h1>Reduced<br>state.</h1>
+<p class="lede">Keep the immediate response hot. Preserve the larger possibility space in reduced form. Materialise only what must exist now.</p>
+<p class="meta">Conceptual design began February 2026 · Initial invention / patent milestone recorded by the project: 7 March 2026. This does not independently establish filing or grant status.</p>
+</header>
+
+<section>
+<div class="eyebrow">01 / Architecture</div>
+<h2>Four layers. One boundary.</h2>
+<div class="formula">CPU  →  hedges PF
+RAM  →  immediate / hot response
+<strong>DRM  →  Dynamic Runtime Materialisation</strong>
+SSD  →  reduced semantic possibility space</div>
+<p class="quiet"><strong>DRM is not DRAM.</strong> DRAM is a physical volatile-memory technology. DRM is the runtime boundary that turns one selected reduced identity into the transient material state required by the current execution path.</p>
+<figure class="figure"><img src="diagrams/drm-stack.svg" alt="CPU hedges PF, RAM serves immediate state, DRM materialises selected state, SSD preserves reduced possibility space."><figcaption class="caption">Figure 01 · Public SPOLFO / DRM stack</figcaption></figure>
+</section>
+
+<section>
+<div class="eyebrow">02 / Public surface</div>
+<h2>Minimal by design.</h2>
+<div class="formula">STATE A = 1 : 1 : 1
+STATE B = 0 : 0 : 0
+
+A ↔ B
+PF = bounded hedge label</div>
+<p class="quiet">The hidden expansion behind SPOLFO, the expansion of PF, private transition semantics, storage representation, and enabling compiler mapping are intentionally withheld.</p>
+</section>
+
+<section>
+<div class="eyebrow">03 / DRM</div>
+<h2>Possibility does not need continuous material existence.</h2>
+<div class="formula">possible state  ≠  continuously material state
+
+selected reduced identity  →  PF hedge  →  DRM  →  hot RAM state</div>
+<figure class="figure"><img src="diagrams/compiler-path.svg" alt="A reduced identity reaches a bounded PF hedge, then either remains reduced or crosses DRM into hot state."><figcaption class="caption">Figure 02 · Runtime materialisation boundary</figcaption></figure>
+</section>
+
+<section>
+<div class="eyebrow">04 / Propagation</div>
+<h2>Known relations can fall like dominos.</h2>
+<p class="quiet">Once one relation resolves, it can establish a downstream relation, then another, until DRM reaches the state required now. The runtime need not rediscover the entire chain from scratch each time.</p>
+<div class="formula">PF-1  →  PF-2  →  PF-3  →  …  →  DRM  →  required state</div>
+<figure class="figure"><img src="diagrams/pf-domino.svg" alt="A chain of PF relations propagates until the required state crosses the DRM boundary."><figcaption class="caption">Figure 03 · PF domino propagation</figcaption></figure>
+</section>
+
+<section>
+<div class="eyebrow">05 / Proposition</div>
+<p class="statement">Do not make storage imitate RAM.<br>Make less state need RAM in the first place.</p>
+<p class="quiet" style="margin-top:28px">The opportunity appears when the active material working set is substantially smaller than the possible state space. SSD capacity can represent a larger logical possibility field while RAM carries only what must be immediately available.</p>
+<figure class="figure"><img src="diagrams/state-reduction.svg" alt="Many possible states are represented compactly while only the state needed now is materialised."><figcaption class="caption">Figure 04 · Reduced possibility space versus active material state</figcaption></figure>
+</section>
+
+<section>
+<div class="eyebrow">06 / Evidence · 22 August 2026</div>
+<h2>Software proof-of-mechanism.</h2>
+<p class="quiet">Fresh measurements from the packaged Python harness. Timings are environment-dependent software measurements, not raw NAND-versus-DRAM measurements.</p>
+<div class="metrics">
+<div class="metric"><strong>1,023.5×</strong><span>representation reduction</span><small>16 MiB expanded → 16,392 B reduced</small></div>
+<div class="metric"><strong>15.75×</strong><span>lower persistent + hot footprint</span><small>with a 1 MiB transient working set</small></div>
+<div class="metric"><strong>92.17%</strong><span>state-specific learned accuracy</span><small>85.62% global baseline</small></div>
+<div class="metric"><strong>82.97%</strong><span>1,024-state cache hit rate</span><small>211 ns median request</small></div>
+</div>
+<table><thead><tr><th>Measurement</th><th>Result</th></tr></thead><tbody>
+<tr><td>Learned advantage</td><td>+6.55 pp</td></tr>
+<tr><td>Median public decision step</td><td>59 ns</td></tr>
+<tr><td>Lookup · 1,024 / 4,096 / 16,384 states</td><td>51 / 52 / 53 ns</td></tr>
+<tr><td>4 KiB public stand-in materialisation</td><td>679–691 ns</td></tr>
+<tr><td>Fully resident touch</td><td>59 ns</td></tr>
+<tr><td>256-state hot cache</td><td>67.06% · 220 ns</td></tr>
+<tr><td>1,024-state hot cache</td><td>82.97% · 211 ns</td></tr>
+</tbody></table>
+<figure class="figure"><img src="diagrams/benchmark-summary.svg" alt="Benchmark summary showing state reduction, resident reduction, learned advantage, and locality."><figcaption class="caption">Figure 05 · Reproducibility run summary</figcaption></figure>
+</section>
+
+<section>
+<div class="eyebrow">07 / Interpretation</div>
+<h2>What survived the test.</h2>
+<div class="facts">
+<article class="fact"><h3>Reduced representation</h3><p>The synthetic possibility space occupied roughly one-thousandth of its fully expanded baseline.</p></article>
+<article class="fact"><h3>State-local lookup</h3><p>Median lookup stayed approximately flat while the possible-state corpus grew 16×.</p></article>
+<article class="fact"><h3>Learned hedge advantage</h3><p>The state-specific hedge beat an already-strong global binary guess by 6.55 percentage points.</p></article>
+<article class="fact"><h3>Hot-path locality</h3><p>A 1,024-state hot set served 82.97% of requests in the packaged locality workload.</p></article>
+</div>
+</section>
+
+<section>
+<div class="eyebrow">08 / Boundary</div>
+<h2>Evidence before ambition.</h2>
+<div class="boundary">
+<article><span class="tag">Demonstrated</span><h3>Software shape</h3><p>Compact state, approximately flat lookup scaling, learned hedge advantage, bounded locality, and on-demand stand-in materialisation.</p></article>
+<article><span class="tag">Suggested</span><h3>Systems potential</h3><p>Lower resident-memory pressure, selective state movement, larger logical possibility spaces, and reduced repeated discovery work.</p></article>
+<article><span class="tag">Not established</span><h3>Hardware claims</h3><p>Raw flash equal to physical DRAM, universal workload benefit, energy advantage, controller-level behavior, or complete removal of DRAM.</p></article>
+</div>
+<figure class="figure"><img src="diagrams/evidence-boundary.svg" alt="Evidence boundary separating demonstrated software behavior, suggested systems potential, and hardware claims not established."><figcaption class="caption">Figure 06 · Capability boundary</figcaption></figure>
+</section>
+
+<section>
+<div class="eyebrow">09 / Formal invariant</div>
+<h2>Materialise the active set, not the universe.</h2>
+<div class="formula">full residency:  material(X)
+
+DRM target:     material(active(t))
+
+opportunity:    |active(t)| ≪ |X|</div>
+<p class="quiet">DRM becomes useful only when the active set remains substantially smaller than the full possible-state set and the combined cost of selection, cold materialisation, storage traffic, and correctness does not erase the residency gain. See <code>DRM.md</code> for the public formalisation.</p>
+</section>
+
+<section>
+<div class="eyebrow">10 / Next proof</div>
+<h2>Hardware decides what survives.</h2>
+<p class="quiet">The next layer is native implementation: actual page faults, NVMe/NAND I/O, CPU cycles, energy per useful operation, write amplification, concurrency, recovery behavior, and complete-program performance against conventional virtual memory.</p>
+</section>
+
+<section>
+<div class="eyebrow">11 / Disclosure</div>
+<h2>Public enough to test. Private enough to protect.</h2>
+<p class="quiet">This reference publishes the architecture, DRM terminology, PF hedge label, neutral binary surface, measurements, diagrams, and public benchmark methodology while withholding the private ontology and enabling implementation.</p>
+</section>
+
+<footer>
+<div>SPOLFO / DRM · Public Concept Edition · 22 August 2026</div>
+<div>Design origin: February 2026 · Initial invention / patent milestone: 7 March 2026</div>
+</footer>
 </main></body></html>
