@@ -1,0 +1,11 @@
+flowchart LR
+    A[Assumptions] --> B[Analytical model]
+    B --> C[P_any = 1 - q^12]
+    B --> D[P_group = (1 - q^4)^3]
+    B --> E[T = 8B/r]
+    C --> F[Recovery curves]
+    D --> F
+    E --> G[Transmission-time estimates]
+    F --> H[Simulator validation]
+    G --> H
+    H --> I[Evidence boundary: modelled, not field certified]
