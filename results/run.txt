@@ -1,0 +1,5 @@
+SPOLFO public proof-of-mechanism
+Reproducibility snapshot: 2026-08-22
+Canonical machine-readable results: results/latest.json
+Run locally with: python3 benchmarks/benchmark.py
+Timings are environment-dependent software measurements, not raw NAND-vs-DRAM measurements.

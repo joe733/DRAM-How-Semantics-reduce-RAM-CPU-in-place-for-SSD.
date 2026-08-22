@@ -1,0 +1,32 @@
+{
+  "benchmark": "SPOLFO public proof-of-mechanism",
+  "date": "2026-08-22",
+  "disclosure": "neutral public abstraction; private semantic mapping withheld",
+  "representation": {
+    "expanded_bytes": 16777216,
+    "reduced_bytes": 16392,
+    "representation_reduction_x": 1023.5002440214739,
+    "hot_cache_bytes": 1048576,
+    "resident_reduction_x": 15.753727811539877
+  },
+  "predictor": {
+    "baseline_accuracy": 0.85615,
+    "learned_accuracy": 0.9216666666666666,
+    "advantage_percentage_points": 6.551666666666667,
+    "median_decision_ns": 59
+  },
+  "scaling": [
+    {"states":1024,"lookup_median_ns":51,"materialise_4k_median_ns":691},
+    {"states":4096,"lookup_median_ns":52,"materialise_4k_median_ns":679},
+    {"states":16384,"lookup_median_ns":53,"materialise_4k_median_ns":687}
+  ],
+  "cache": {
+    "fully_resident_median_ns": 60,
+    "rows": [
+      {"cache_states":0,"hit_rate":0.0,"median_request_ns":727},
+      {"cache_states":64,"hit_rate":0.49106666666666665,"median_request_ns":868},
+      {"cache_states":256,"hit_rate":0.6706333333333333,"median_request_ns":220},
+      {"cache_states":1024,"hit_rate":0.8297,"median_request_ns":211}
+    ]
+  }
+}
