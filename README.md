@@ -208,6 +208,7 @@ python3 tests/test_public_surface.py
 ```
 
 The benchmark writes the latest machine-readable result to `results/latest.json`.
+The public concept page is available at [`docs/index.html`](docs/index.html).
 
 ## Repository map
 
@@ -217,7 +218,6 @@ SPOLFO-public/
 ├── DRM.md
 ├── NOTICE.md
 ├── LICENSE
-├── SHA256SUMS.txt
 ├── src/
 │   └── spolfo_public.py
 ├── benchmarks/
