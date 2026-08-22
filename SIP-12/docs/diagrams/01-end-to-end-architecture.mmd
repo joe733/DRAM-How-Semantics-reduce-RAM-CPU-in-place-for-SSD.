@@ -1,0 +1,14 @@
+flowchart TD
+  A[Mission adaptation or official warning] --> B[SIP-12 encoder]
+  B --> C[3 central axis-oriented nodes]
+  C --> D[4 relational projections per node]
+  D --> E[12 semantic parcels]
+  E --> F[Constrained transmission]
+  F --> G[Receiver validation]
+  G --> H[Semantic reduction]
+  H --> I[State guard]
+  I --> J{Decision}
+  J -->|coherent| K[Accept or stage]
+  J -->|partial protective| L[Temporary action posture]
+  J -->|conflict| M[Quarantine]
+  J -->|unsafe ambiguity| N[Fail closed]

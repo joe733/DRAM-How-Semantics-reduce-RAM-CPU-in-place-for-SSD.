@@ -1,0 +1,29 @@
+{
+  "id": "sip12-bushfire-warning-example",
+  "version": "0.1.0",
+  "domain": "emergency_warning",
+  "authority": {"name": "Example official warning authority", "class": "official", "signature_ref": "example-only"},
+  "created_at": "2026-08-22T00:00:00Z",
+  "asserted_patent_provenance_date": "2026-03-07",
+  "rights_holder": "Joe Smith and/or Fiduci Group",
+  "licence_status": "No licence granted except by formal written agreement.",
+  "axis_nodes": [
+    {
+      "axis_id": "hazard-recognition",
+      "invariant": "BUSHFIRE_THREAT_REQUIRES_LOCAL_SAFETY_POSTURE",
+      "risk": "high_protective",
+      "projections": [
+        {"type": "SPO", "left": "Community", "relation": "ThreatenedBy", "right": "Bushfire", "confidence": 0.95},
+        {"type": "LFO", "left": "DeviceMap", "relation": "renderHazardOverlay()", "right": "AvoidanceOverlay", "confidence": 0.90},
+        {"type": "LPO", "left": "OfflineMap", "relation": "BushfireWarning", "right": "RouteConstraint", "confidence": 0.89},
+        {"type": "SFO", "left": "Resident", "relation": "if LeaveNow", "right": "MoveAwayFromFireAndSmoke", "confidence": 0.92}
+      ]
+    }
+  ],
+  "guardrails": {
+    "accept_if": "official authority and coherent protective invariant",
+    "stage_if": "local cached map data is stale but warning is current",
+    "quarantine_if": "authority is missing or warning conflicts with newer official alert",
+    "fail_closed_if": "device cannot verify source and action would increase risk"
+  }
+}

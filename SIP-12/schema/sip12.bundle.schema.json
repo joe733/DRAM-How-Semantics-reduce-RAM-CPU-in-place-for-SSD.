@@ -1,0 +1,60 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://fiducigroup.com/schema/sip12.bundle.schema.json",
+  "title": "SIP-12 Bundle",
+  "description": "Draft schema for semantically reduced payloads based on central axis-oriented nodes.",
+  "type": "object",
+  "required": ["id", "version", "domain", "authority", "axis_nodes", "guardrails"],
+  "properties": {
+    "id": {"type": "string"},
+    "version": {"type": "string"},
+    "domain": {"type": "string", "enum": ["deep_space", "emergency_warning", "terrestrial_edge", "simulation"]},
+    "authority": {
+      "type": "object",
+      "required": ["name", "class"],
+      "properties": {
+        "name": {"type": "string"},
+        "class": {"type": "string", "enum": ["official", "mission_control", "research", "simulation"]},
+        "signature_ref": {"type": "string"}
+      }
+    },
+    "created_at": {"type": "string", "format": "date-time"},
+    "axis_nodes": {"type": "array", "minItems": 1, "maxItems": 3, "items": {"$ref": "#/$defs/axis_node"}},
+    "guardrails": {"$ref": "#/$defs/guardrails"},
+    "asserted_patent_provenance_date": {"type": "string", "format": "date", "const": "2026-03-07"},
+    "rights_holder": {"type": "string"},
+    "licence_status": {"type": "string"}
+  },
+  "$defs": {
+    "axis_node": {
+      "type": "object",
+      "required": ["axis_id", "invariant", "risk", "projections"],
+      "properties": {
+        "axis_id": {"type": "string"},
+        "invariant": {"type": "string"},
+        "risk": {"type": "string", "enum": ["low", "medium", "high_protective", "high_irreversible"]},
+        "projections": {"type": "array", "minItems": 1, "maxItems": 4, "items": {"$ref": "#/$defs/projection"}}
+      }
+    },
+    "projection": {
+      "type": "object",
+      "required": ["type", "left", "relation", "right"],
+      "properties": {
+        "type": {"type": "string", "enum": ["SPO", "LFO", "LPO", "SFO"]},
+        "left": {"type": "string"},
+        "relation": {"type": "string"},
+        "right": {"type": "string"},
+        "confidence": {"type": "number", "minimum": 0, "maximum": 1}
+      }
+    },
+    "guardrails": {
+      "type": "object",
+      "properties": {
+        "accept_if": {"type": "string"},
+        "stage_if": {"type": "string"},
+        "quarantine_if": {"type": "string"},
+        "fail_closed_if": {"type": "string"}
+      }
+    }
+  }
+}

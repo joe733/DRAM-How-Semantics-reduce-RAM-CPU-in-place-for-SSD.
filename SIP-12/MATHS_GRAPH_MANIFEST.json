@@ -1,0 +1,15 @@
+{
+  "title": "SIP-12 maths and graph manifest",
+  "status": "model outputs, not field measurements",
+  "assets": [
+    "docs/maths/sip12-mathematical-model.md",
+    "data/sip12_model_points.csv",
+    "simulator/sip12_monte_carlo.py",
+    "simulator/sip12_recovery_sim.py",
+    "docs/diagrams/01-end-to-end-architecture.mmd",
+    "docs/diagrams/02-fourfold-isomorphic-recovery.mmd",
+    "docs/diagrams/03-sip12-bundle-schema.mmd",
+    "docs/diagrams/04-receiver-decision-engine.mmd",
+    "docs/diagrams/05-emergency-warning-edge-flow.mmd"
+  ]
+}

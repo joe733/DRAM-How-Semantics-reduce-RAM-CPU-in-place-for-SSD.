@@ -1,0 +1,9 @@
+flowchart TD
+  A[Official alert source] --> B[SIP-12 warning bundle]
+  B --> C[Cell / satellite / radio / mesh]
+  C --> D[Phone or community hub]
+  D --> E[Local semantic interpreter]
+  E --> F[Cached map and local context]
+  F --> G[Procedural hazard overlay]
+  G --> H[Action posture with confidence labels]
+  H --> I[User sees source, age, confidence, and guidance]

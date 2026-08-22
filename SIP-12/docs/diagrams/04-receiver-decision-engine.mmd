@@ -1,0 +1,11 @@
+flowchart TD
+  A[Received parcels] --> B[Integrity and authority check]
+  B --> C[Semantic reducer]
+  C --> D[Recovered invariants]
+  D --> E[State transition guard]
+  E --> F{Risk class}
+  F -->|low or protective| G[Accept or temporary posture]
+  F -->|medium| H[Stage and monitor]
+  F -->|high irreversible| I[Require confirmation]
+  F -->|conflict| J[Quarantine]
+  F -->|unsafe ambiguity| K[Fail closed]

@@ -1,0 +1,11 @@
+flowchart LR
+  M[True operational meaning] --> SPO[Subject Predicate Object]
+  M --> LFO[Language Function Outcome]
+  M --> LPO[Language Predicate Outcome]
+  M --> SFO[Subject Function Outcome]
+  SPO --> R[Reduction function]
+  LFO --> R
+  LPO --> R
+  SFO --> R
+  R --> I[Recovered invariant]
+  I --> A[Safe action posture]

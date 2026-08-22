@@ -1,0 +1,12 @@
+flowchart TD
+  B[SIP-12 bundle] --> N1[Axis node 1]
+  B --> N2[Axis node 2]
+  B --> N3[Axis node 3]
+  N1 --> P11[SPO]
+  N1 --> P12[LFO]
+  N1 --> P13[LPO]
+  N1 --> P14[SFO]
+  N2 --> P21[SPO/LFO/LPO/SFO]
+  N3 --> P31[SPO/LFO/LPO/SFO]
+  B --> G[Guardrails]
+  B --> V[Authority and provenance]

@@ -1,0 +1,51 @@
+{
+  "id": "sip12-engine-overheat-example",
+  "version": "0.1.0",
+  "domain": "simulation",
+  "authority": {"name": "Fiduci Research Simulation", "class": "simulation", "signature_ref": "not-for-flight"},
+  "created_at": "2026-08-22T00:00:00Z",
+  "asserted_patent_provenance_date": "2026-03-07",
+  "rights_holder": "Joe Smith and/or Fiduci Group",
+  "licence_status": "No licence granted except by formal written agreement.",
+  "axis_nodes": [
+    {
+      "axis_id": "condition-recognition",
+      "invariant": "ENGINE_OVERHEAT_IS_CRITICAL",
+      "risk": "high_protective",
+      "projections": [
+        {"type": "SPO", "left": "Engine", "relation": "Overheat", "right": "Critical", "confidence": 0.95},
+        {"type": "LFO", "left": "CPP", "relation": "if Temperature > 500", "right": "CriticalFlag", "confidence": 0.92},
+        {"type": "LPO", "left": "CPP", "relation": "Overheat", "right": "CriticalFlag", "confidence": 0.90},
+        {"type": "SFO", "left": "Engine", "relation": "if Temperature > 500", "right": "Critical", "confidence": 0.94}
+      ]
+    },
+    {
+      "axis_id": "protective-response",
+      "invariant": "OVERHEAT_REQUIRES_MOTOR_LOW_OR_COOLING_POSTURE",
+      "risk": "high_protective",
+      "projections": [
+        {"type": "SPO", "left": "Motor", "relation": "Shutdown", "right": "Cooling", "confidence": 0.91},
+        {"type": "LFO", "left": "CPP", "relation": "digitalWrite(motorPin, LOW)", "right": "MotorOff", "confidence": 0.93},
+        {"type": "LPO", "left": "CPP", "relation": "Overheat", "right": "MotorOff", "confidence": 0.90},
+        {"type": "SFO", "left": "Motor", "relation": "if CriticalFlag", "right": "Shutdown", "confidence": 0.89}
+      ]
+    },
+    {
+      "axis_id": "state-posture",
+      "invariant": "THERMAL_RISK_REQUIRES_CONSERVATIVE_OPERATION",
+      "risk": "medium",
+      "projections": [
+        {"type": "SPO", "left": "Spacecraft", "relation": "Preserve", "right": "SafeMode", "confidence": 0.88},
+        {"type": "LFO", "left": "CPP", "relation": "logAndStageRule()", "right": "RollbackableUpdate", "confidence": 0.84},
+        {"type": "LPO", "left": "CPP", "relation": "Critical", "right": "SafeMode", "confidence": 0.86},
+        {"type": "SFO", "left": "Spacecraft", "relation": "if ThermalRisk", "right": "ConservativeOperation", "confidence": 0.87}
+      ]
+    }
+  ],
+  "guardrails": {
+    "accept_if": "multiple coherent projections and no conflict",
+    "stage_if": "protective invariant recovered but firmware change is durable",
+    "quarantine_if": "surviving parcels conflict or authority is absent",
+    "fail_closed_if": "no coherent invariant is recovered or high-risk action is weakly supported"
+  }
+}
